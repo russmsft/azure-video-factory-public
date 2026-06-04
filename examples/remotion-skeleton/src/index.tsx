@@ -5,7 +5,7 @@ const Root: React.FC = () => (
   <Composition
     id="TitleAndDiagram"
     component={TitleAndDiagram}
-    durationInFrames={150}
+    durationInFrames={360}
     fps={30}
     width={1920}
     height={1080}
