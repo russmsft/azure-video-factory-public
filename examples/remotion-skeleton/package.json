@@ -4,8 +4,8 @@
   "version": "0.0.1",
   "description": "Minimal Remotion composition: title + diagram PNG + WAV narration.",
   "scripts": {
-    "start": "remotion studio",
-    "build": "remotion render src/index.ts TitleAndDiagram out/video.mp4"
+    "start": "remotion studio src/index.tsx",
+    "build": "remotion render src/index.tsx TitleAndDiagram out/video.mp4"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
