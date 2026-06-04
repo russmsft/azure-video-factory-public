@@ -1,0 +1,13 @@
+# Pin external tool / model versions used by the pipeline.
+# Update deliberately; AI + MCP surfaces drift fast.
+
+copilot-cli            = "REPLACE_ME"   # output of: copilot --version
+remotion               = "REPLACE_ME"   # from package.json
+drawio-mcp-server      = "REPLACE_ME"   # commit SHA
+github-mcp-server      = "REPLACE_ME"   # commit SHA
+azure-mcp              = "REPLACE_ME"   # commit SHA (Azure/azure-mcp)
+playwright             = "REPLACE_ME"
+ffmpeg                 = "REPLACE_ME"
+whisper-model          = "REPLACE_ME"   # e.g. large-v3
+azure-voice-model      = "REPLACE_ME"   # e.g. en-US-Andrew:DragonHDLatestNeural
+azure-voice-custom-id  = "REPLACE_ME"   # if using Custom Neural Voice

@@ -57,13 +57,50 @@ This started as an experiment alongside an existing [Azure networking YouTube ch
 | [Remotion](https://remotion.dev) | React components → 1080p video at 30fps |
 | [draw.io MCP Server](https://github.com/jgraph/drawio-mcp) | Programmatic diagram generation & export |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) | Version control, issue tracking, project management |
-| [Azure MCP Server](https://github.com/Azure/azure-mcp-server) | Resource deployment, portal automation |
+| [Azure MCP Server](https://github.com/Azure/azure-mcp) | Resource deployment, portal automation |
 | [Playwright](https://playwright.dev) | Headless browser portal capture |
 | ffmpeg + PIL | Post-processing, frame extraction, PII redaction |
 
 The glue is **MCP (Model Context Protocol)** — it gives Copilot direct tool access to these services. Without it, the AI suggests commands. With it, the AI *does the work*.
 
 ---
+
+## Rough Cost
+
+These are order-of-magnitude figures from running this pipeline in a personal
+Azure subscription — your mileage will vary, and prices change. Fill in your
+own numbers in `versions.lock` and a future `COSTS.md` once you've measured.
+
+| Bucket | Order of magnitude per video |
+|--------|------------------------------|
+| Azure Speech (neural / DragonHD inference) | cents to low single-digit $ |
+| Azure Custom Neural Voice training (one-off) | ~tens of $ for a small dataset |
+| Azure resources for portal demos (short-lived RG, deleted after capture) | cents per run |
+| Remotion render (local CPU/GPU) | electricity only |
+| Copilot CLI + MCP servers | per your existing Copilot subscription |
+
+> Always tear down the `vf-demo-*` resource group at the end of each run. The
+> bill creeps fast if you leave Bastion, ExpressRoute Gateways, or AKS nodes
+> running by accident.
+
+## Reproducibility
+
+AI tooling drifts fast. To make runs reproducible:
+
+- Pin versions in [`versions.lock`](./versions.lock) (Copilot CLI, Remotion,
+  every MCP server commit SHA, voice model ID, Whisper model).
+- The orchestrator agent definition lives in
+  [`.github/copilot-instructions.md`](./.github/copilot-instructions.md).
+- Per-sub-agent prompts are in [`examples/prompts/`](./examples/prompts).
+
+## A Note on PII Redaction
+
+The portal capture flow ships frames through an OCR + blur pipeline (see
+[`examples/playwright-portal-capture/redact.py`](./examples/playwright-portal-capture/redact.py)).
+**Treat this as best-effort, not a guarantee.** OCR misses frames during
+scroll and animation, and tooltips can expose subscription IDs or UPNs for a
+single frame. Every published clip must go through a human review pass —
+don't ship anything you haven't watched end-to-end.
 
 ## Want to Try This?
 
@@ -72,6 +109,12 @@ The glue is **MCP (Model Context Protocol)** — it gives Copilot direct tool ac
 3. **You don't need a custom voice** — Azure's stock voices are excellent now, especially the DragonHD voices (e.g. `en-US-Andrew:DragonHDLatestNeural`) which sound remarkably natural
 4. **Use Remotion** — React components as video slides is a natural mental model
 5. **Iterate** — the magic is in the feedback loop: generate → review → fix → re-generate
+
+A minimal scaffold to get you off zero lives under [`examples/`](./examples) —
+a Remotion skeleton, the orchestrator + sub-agent prompts, an SSML
+pronunciation file, and a Playwright capture + redaction stub. None of it is
+production-ready, but it's the shortest path from reading this README to a
+running pipeline of your own.
 
 The barrier to entry is lower than you think. Give it a go.
 

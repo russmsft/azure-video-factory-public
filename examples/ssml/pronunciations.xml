@@ -1,0 +1,22 @@
+<!--
+  SSML snippets for terms that stock Azure neural voices mispronounce.
+  Drop these into the script before sending to Azure Speech.
+  Reference: https://learn.microsoft.com/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation
+-->
+<speak version="1.0" xml:lang="en-US">
+  <voice name="en-US-Andrew:DragonHDLatestNeural">
+    <!-- "Azure" — stock voices often say "AZH-er"; force "AZH-ur". -->
+    <phoneme alphabet="ipa" ph="ˈæʒər">Azure</phoneme>
+
+    <!-- Acronyms: spell them out. -->
+    <say-as interpret-as="characters">CNAME</say-as>
+    <say-as interpret-as="characters">DNS</say-as>
+    <say-as interpret-as="characters">AKS</say-as>
+
+    <!-- "vNet" — say "vee-net", not "vnet". -->
+    <sub alias="vee net">vNet</sub>
+
+    <!-- "ExpressRoute" — keep the compound stress correct. -->
+    <phoneme alphabet="ipa" ph="ɪkˈspres ˌruːt">ExpressRoute</phoneme>
+  </voice>
+</speak>
