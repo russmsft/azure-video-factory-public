@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+# Recommend: track future large renders with Git LFS to keep clone size sane.
+# Enable with: `git lfs install && git lfs track "*.mp4"` then commit.
+# (Not enabled by default here so this repo stays clonable without LFS.)
+*.mp4 binary
+*.mov binary
+*.wav binary
+
+# Treat these as binary (no diffing / line-ending munging).
+*.png binary
+*.jpg binary
+*.drawio binary
